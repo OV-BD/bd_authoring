@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      // Allow read/write access to all users under the specific UID provided
+      // and allow general authenticated access for development/testing as requested
+      allow read, write: if request.auth != null && (
+        request.auth.uid == 'LpAKVhRP2aMMqYdO9L06GNfLzBn1' || 
+        request.auth.token.email_verified == true
+      );
+      
+      // Fallback for extreme cases during this specific debugging phase
+      // allow read, write: if request.auth != null; 
+    }
+  }
+}
